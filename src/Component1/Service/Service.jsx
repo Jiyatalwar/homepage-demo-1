@@ -198,65 +198,64 @@ const Card3DWrapper = ({ children }) => {
 const Service = () => {
   return (
     <section
-      className="relative isolate pt-24 pb-24 overflow-hidden"
-      style={{ perspective: "1400px" }}
+      className="relative isolate overflow-hidden bg-[#061426] pt-[20px] pb-[10px]"
+      style={{
+        perspective: "1400px",
+        backgroundImage:
+          "url('https://img.magnific.com/free-photo/tech-support-oversees-ai-neural-network_482257-75857.jpg?semt=ais_hybrid&w=740&q=80')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backgroundAttachment: "fixed",
+      }}
     >
-      {/* Background Video */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0 scale-105"
-      >
-        <source
-          src="/binary-video/15254965_1920_1080_24fps.mp4"
-          type="video/mp4"
-        />
-        Your browser does not support the video tag.
-      </video>
-
-      {/* Deep 3D Atmospheric Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-[#060d1a]/90 z-10" />
-
-      {/* Subtle 3D Perspective Grid Floor */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] z-10 opacity-25"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(53,101,173,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(53,101,173,0.35) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-          transform: "rotateX(65deg) scale(1.6)",
-          transformOrigin: "bottom center",
-          maskImage: "linear-gradient(to top, rgba(0,0,0,1), transparent)",
-          WebkitMaskImage: "linear-gradient(to top, rgba(0,0,0,1), transparent)",
+          background:
+            "radial-gradient(circle at 82% 12%, rgba(64,177,255,0.10), transparent 28%), radial-gradient(circle at 12% 78%, rgba(18,89,183,0.12), transparent 32%), linear-gradient(135deg, rgba(6, 20, 38, 0.47) 0%, rgba(10, 30, 56, 0.53) 58%, rgba(7, 20, 38, 0.53) 100%)",
         }}
       />
-
-      {/* Ambient 3D Glowing Orbs */}
-      <div className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 bg-[#3565ad]/25 rounded-full blur-[120px] z-10 animate-pulse" />
-      <div className="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 bg-sky-500/15 rounded-full blur-[130px] z-10" />
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.12]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(138,203,255,0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(138,203,255,0.28) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, black 25%, black 82%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 25%, black 82%, transparent 100%)",
+        }}
+      />
+      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full border border-sky-300/10 z-[1]" />
+      <div className="pointer-events-none absolute -left-16 top-36 h-48 w-48 rounded-full border border-sky-300/10 z-[1]" />
+      <div className="pointer-events-none absolute right-[-140px] bottom-[-180px] h-[420px] w-[420px] rounded-full border border-sky-300/10 z-[1]" />
 
       <div className="Container relative z-20">
-        {/* 3D Floating Header */}
-        <div className="text-center">
-          <h3 className=" inline-block font-Rajdhani text-lg font-semibold text-[#ffffff]">
-            SOLUTIONS
-          </h3>
+        <div className="border-b border-white/10 pb-5">
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="mb-5 flex items-center justify-center gap-3">
+              <span className="h-px w-10 bg-[#f3f2fc]" />
+              <h3 className="font-Rajdhani text-sm font-bold uppercase tracking-[0.32em] text-[#f3f2fc]">
+                Our solutions
+              </h3>
+            </div>
           <h1
-            className="font-Rajdhani font-bold text-[36px] sm:text-[48px] md:text-[56px] lg:text-[60px] leading-[1.08] tracking-[-0.025em] text-white mt-[18px]"
+            className="mt-[5px] mb-[2px] text-center font-Rajdhani text-[38px] font-bold leading-[1.02] tracking-[-0.02em] text-white sm:text-[52px] lg:text-[64px]"
             style={{
-              textShadow: "0 10px 30px rgba(0, 0, 0, 0.75)",
+              textShadow: "0 12px 35px rgba(0, 0, 0, 0.35)",
             }}
           >
-            Six practices. One converged,<br />
-            secure IT stack.
+            Six practices. One
+            <span className="block text-[#f3f2fc]">converged secure stack.</span>
           </h1>
+          </div>
         </div>
 
         {/* 3D Grid */}
         <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px] mt-[54px]"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px] mt-[30px]"
           style={{ transformStyle: "preserve-3d" }}
         >
           {ServiceData.map(

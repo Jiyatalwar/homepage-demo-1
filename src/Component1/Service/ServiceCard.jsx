@@ -12,46 +12,58 @@ const ServiceCard = ({
   serviceBtnIcon,
 }) => {
   return (
-    <div className="service-card-gradient flex h-full flex-col px-7 sm:px-8 lg:px-7 2xl:px-10 pt-9 pb-[34px] rounded-2xl border border-white/70 bg-[#ffffff] shadow-[0_12px_35px_rgba(12,89,219,0.08)] group relative z-10 overflow-hidden before:absolute before:top-0 before:right-0 before:w-0 before:h-full before:-z-10 before:transition-all before:duration-500 hover:before:w-full hover:before:left-0">
-      <div className="relative pt-[6px] z-10 before:absolute before:top-0 before:-left-[6px] before:w-10 before:h-10 before:bg-PrimaryColor-0 before:transition-all before:duration-500 before:opacity-20 group-hover:before:bg-SecondaryColor-0 group-hover:before:opacity-30 before:rounded-full before:-z-10">
-        <img
-          src={serviceIcon}
-          draggable="false"
-          className="transition-all duration-500 group-hover:brightness-0 group-hover:invert-[1]"
-        />
-      </div>
-      <div className="absolute top-8 right-0">
-        <h5 className="font-Rajdhani font-semibold text-[26px] w-[70px] h-[50px] pr-5 flex items-center rounded-l-full justify-end text-PrimaryColor-0 bg-[#e6eefb] transition-all duration-500 group-hover:text-white group-hover:bg-SecondaryColor-0">
+    <div className="group relative z-10 flex h-full flex-col overflow-hidden rounded-[20px] border border-[#dbe5ef] bg-white px-7 pb-7 pt-7 shadow-[0_16px_45px_rgba(26,74,121,0.10)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-[#62bfe8]/70 hover:shadow-[0_24px_55px_rgba(26,74,121,0.16)] sm:px-8 lg:px-7 2xl:px-9">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-PrimaryColor-0 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-sky-400/10 blur-3xl transition-colors duration-500 group-hover:bg-sky-300/20" />
+
+      <div className="relative z-10 flex items-start justify-between">
+        <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[#615FFF] bg-[#edf5fb]">
+          <img
+            src={serviceIcon}
+            draggable="false"
+            alt=""
+            className="h-8 w-8 object-contain transition-transform duration-500 group-hover:scale-110"
+          />
+        </div>
+        {/* <h5 className="font-Rajdhani text-[15px] font-bold tracking-[0.18em] text-PrimaryColor-0/70">
           {serviceNumber}
-        </h5>
+        </h5> */}
       </div>
+
       <Link to={serviceUrl}>
-        <button className="font-bold text-[22px] sm:text-[26px] pb-[10px] text-HeadingColor-0 transition-all duration-500 group-hover:text-white mt-4">
+        <button className="mt-6 pb-3 text-left font-Rajdhani text-[24px] font-bold leading-tight text-[#201D58] transition-colors duration-500 group-hover:text-[#4640BF] sm:text-[26px]">
           {serviceTitle}
         </button>
       </Link>
-      <p className="text-[16px] leading-7 text-TextColor2-0 transition-all duration-500 group-hover:text-white pb-5">
+      <p className="pb-5 text-[15px] text-[#1B1B1B] font-medium">
         {serviceDesc}
       </p>
       {serviceDetails.length > 0 && (
-        <ul className="mb-7 grid flex-1 content-start gap-3 border-t border-[#dce4ef] pt-5 transition-all duration-500 group-hover:border-white/20">
+        <ul className="mb-6 grid flex-1 content-start gap-3 border-t border-2px-[#615FFF] pt-5">
           {serviceDetails.map((detail) => (
             <li
               key={detail}
-              className="flex items-start gap-3 text-[15px] leading-6 font-medium text-[#526078] transition-all duration-500 group-hover:text-white"
+              className="flex items-start gap-3 text-[16px] leading-6 text-[#1B1B1B]"
             >
-              <span className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-PrimaryColor-0 shadow-[0_0_0_4px_rgba(12,89,219,0.10)] transition-all duration-500 group-hover:bg-white group-hover:shadow-[0_0_0_4px_rgba(255,255,255,0.16)]" />
-              <span>{detail}</span>
+              <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#201D58] shadow-[0_0_8px_rgba(12,89,219,0.28)]" />
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#4048BF] font-medium"
+              >
+                {detail}
+              </a>
             </li>
           ))}
         </ul>
       )}
       <Link to={serviceUrl} className="mt-auto">
-        <button className="font-Rajdhani font-medium text-white text-[19px] flex gap-2 items-center transition-all duration-500 -ml-[90px] group-hover:ml-0">
-          <span className="opacity-0 transition-all duration-500 group-hover:opacity-100">
+        <button className="flex w-full items-center justify-between border-t border-[#e4ebf2] pt-5 font-Rajdhani text-[17px] font-bold text-[#201D58]">
+          <span className="transition-colors duration-500 group-hover:text-[#4640BF]">
             {serviceButton}
           </span>
-          <span className="text-PrimaryColor-0 text-2xl transition-all duration-500 group-hover:text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#4640BF] text-xl text-PrimaryColor-0 transition-all duration-500 group-hover:translate-x-1 group-hover:bg-[#4640BF] group-hover:text-white">
             {serviceBtnIcon}
           </span>
         </button>

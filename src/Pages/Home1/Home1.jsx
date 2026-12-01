@@ -4,7 +4,7 @@ import Blog from "../../Component1/Blog/Blog";
 // import Brand from "../../Component1/Brand/Brand";
 // import Contact from "../../Component1/Contact/Contact";
 // import Counter from "../../Component1/Counter/Counter";
-import Feature from "../../Component1/Feature/Feature";
+// import Feature from "../../Component1/Feature/Feature";
 // import Portfolio from "../../Component1/Portfolio/Portfolio";
 // import Pricing from "../../Component1/Pricing/Pricing";
 import Process from "../../Component1/Process/Process";
@@ -18,16 +18,19 @@ const Home1 = () => {
   return (
     <>
       <Banner />
-      <Feature />
-      <About />
-      <Service />
-      <Solution />
+      {/* <Feature /> */}
+       <Service />
+       <Solution />
+       <Blog />
+       <Process />
+      {/* <About /> */}
+     
+    
       {/* <TeamMember /> */}
       {/* <Counter /> */}
       {/* <Portfolio /> */}
-      <Process />
       {/* <Testimonial /> */}
-       <Blog />
+     
       <Video />
       {/* <Contact /> */}
       {/* <Pricing /> */}

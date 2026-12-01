@@ -23,7 +23,7 @@ const GreatPlaceToWorkBadge = ({ className }) => (
       aria-label="View Binary Global's Great Place to Work certification"
     >
       <img
-        src="/binary-img/great-place-to-work-logo.jpg"
+        src="/binary-logo/image (5).png"
         alt="Great Place to Work Certified"
         className="absolute inset-0 h-full w-full object-contain"
       />
@@ -58,8 +58,8 @@ const Navbar = () => {
     <nav
       className={`transition-all duration-300 w-full z-[99999] ${
         isSticky
-          ? "fixed top-0 left-0 shadow-md bg-white animate-fadeIn"
-          : "absolute top-0 left-0 bg-transparent"
+          ? "fixed top-0 left-0 shadow-md bg-[#071b35] animate-fadeIn"
+          : "absolute top-0 left-0 bg-[#071b35]"
       }`}
     >
       {/* Top Navbar */}
@@ -73,8 +73,8 @@ const Navbar = () => {
 
       {/* Main Navbar Section */}
       <header
-        className={`header-section transition-all duration-300 ${
-          isSticky ? "bg-white shadow-sm" : "bg-transparent"
+        className={`header-section bg-[#071b35] transition-all duration-300 ${
+          isSticky ? "shadow-sm" : ""
         }`}
       >
         <div className="Container">
@@ -85,11 +85,7 @@ const Navbar = () => {
               <Link to="/">
                 <img
                   draggable="false"
-                  src={
-                    isSticky
-                      ? "/binary-img/binarylogoblue.png"
-                      : "/binary-img/Binary Logo White.png"
-                  }
+                  src="/binary-img/Binary Logo White.png"
                   className="hidden h-[46px] w-auto max-w-full object-contain lg:block"
                   alt="website_logo"
                 />
@@ -97,12 +93,12 @@ const Navbar = () => {
             </div>
 
             {/* Small Screen Size Navbar Header */}
-            <div className="flex h-[70px] w-full items-center gap-3 p-3 lg:hidden bg-white/90 backdrop-blur-md">
+            <div className="flex h-[70px] w-full items-center gap-3 bg-[#071b35] p-3 lg:hidden">
               <div className="w-32">
                 <Link to="/">
                   <img
                     draggable="false"
-                    src="/binary-img/binarylogoblue.png"
+                    src="/binary-img/Binary Logo White.png"
                     className="block w-full lg:hidden"
                     alt="website_logo"
                   />
@@ -112,7 +108,7 @@ const Navbar = () => {
               <button
                 type="button"
                 aria-label="Search"
-                className="ml-auto shrink-0 text-HeadingColor-0 transition-colors hover:text-[#87CEEB]"
+                className="ml-auto shrink-0 text-white transition-colors hover:text-[#87CEEB]"
               >
                 <IoSearch className="h-5 w-5" />
               </button>
@@ -124,13 +120,13 @@ const Navbar = () => {
                 }
                 aria-expanded={isOpen}
                 aria-controls="primary-navigation"
-                className="shrink-0 p-2 text-HeadingColor-0 focus:outline-none"
+                className="shrink-0 p-2 text-white focus:outline-none"
                 onClick={toggleNavbar}
               >
                 {isOpen ? (
-                  <IoMdClose className="w-6 h-6 text-HeadingColor-0" />
+                  <IoMdClose className="w-6 h-6 text-white" />
                 ) : (
-                  <FaBars className="w-5 h-5 text-HeadingColor-0" />
+                  <FaBars className="w-5 h-5 text-white" />
                 )}
               </button>
 
@@ -140,12 +136,12 @@ const Navbar = () => {
             {/* Navigation Links */}
             <div
               className={`${
-                isOpen ? "block bg-white text-lg p-4 rounded-b-lg" : "hidden"
+                isOpen ? "block bg-[#071b35] text-lg p-4 rounded-b-lg" : "hidden"
               } w-full lg:ml-2 lg:flex lg:flex-1 lg:items-center lg:gap-4 xl:ml-6 2xl:ml-10`}
             >
               <ul
                 id="primary-navigation"
-                className="flex w-full flex-col gap-1 border-t border-gray-200 lg:border-0 bg-transparent px-0 py-3 text-left font-['Rajdhani'] lg:w-auto lg:flex-1 lg:flex-row lg:flex-nowrap lg:items-center lg:justify-between lg:gap-3 xl:gap-5 2xl:gap-7"
+                className="flex w-full flex-col gap-1 border-t border-white/20 lg:border-0 bg-transparent px-0 py-3 text-left font-['Rajdhani'] lg:w-auto lg:flex-1 lg:flex-row lg:flex-nowrap lg:items-center lg:justify-between lg:gap-3 xl:gap-5 2xl:gap-7"
               >
                 {[
                   { title: "What We Offer", to: "/service" },
@@ -164,9 +160,7 @@ const Navbar = () => {
                         `block px-1 py-2 transition-colors duration-300 hover:text-[#87CEEB] lg:py-1 xl:px-2 ${
                           isActive
                             ? "text-[#62f4f9] font-bold"
-                            : isSticky
-                            ? "text-HeadingColor-0"
-                            : "text-HeadingColor-0 lg:text-white"
+                            : "text-white"
                         }`
                       }
                     >
@@ -181,9 +175,7 @@ const Navbar = () => {
               <button
                 type="button"
                 aria-label="Search"
-                className={`hidden shrink-0 transition-colors hover:text-[#87CEEB] lg:block ${
-                  isSticky ? "text-HeadingColor-0" : "text-white"
-                }`}
+                className="hidden shrink-0 text-white transition-colors hover:text-[#87CEEB] lg:block"
               >
                 <IoSearch className="h-5 w-5" />
               </button>
