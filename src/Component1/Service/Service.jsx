@@ -1,20 +1,16 @@
-/* eslint-disable no-unused-vars */
-import { useState } from "react";
-import serviceIcon from "/images/service-1.png";
-import serviceIcon2 from "/images/service-2.png";
-import serviceIcon3 from "/images/service-3.png";
-import serviceIcon4 from "/images/service-4.png";
-import serviceIcon5 from "/images/service-5.png";
-import serviceIcon6 from "/images/service-6.png";
-import ServiceCard from "./ServiceCard";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { HiMiniArrowLongRight } from "react-icons/hi2";
+
+import ServiceCard from "./ServiceCard";
 
 const ServiceData = [
   {
     id: 1,
-    serviceIcon: serviceIcon,
     serviceNumber: "01",
     serviceTitle: "Smart Infrastructure",
+    serviceImage:
+      "https://elements-resized.envatousercontent.com/envato-dam-assets-production/bf1c8381-32aa-4189-aaf6-1c4bd8917591/30221b54-365e-4008-8fcb-8dfeb9f96a1a.jpg?w=800&cf_fit=scale-down&q=85&format=auto&s=c17ea6c1d5c28036a175ac76d2b25163cae7b6b4f8807f37a76582c972abfc70",
     serviceDesc:
       "Campus, branch and WAN networking that is AI-driven, secure and ready for scale.",
     serviceDetails: [
@@ -26,13 +22,13 @@ const ServiceData = [
     ],
     serviceUrl: "/service_details",
     serviceButton: "Explore Smart Infrastructure",
-    serviceBtnIcon: <HiMiniArrowLongRight />,
   },
   {
     id: 2,
-    serviceIcon: serviceIcon2,
     serviceNumber: "02",
     serviceTitle: "Cyber Defense",
+    serviceImage:
+      "https://elements-resized.envatousercontent.com/envato-dam-assets-production/EVA/TRX/9d/64/b7/fb/fa/v1_E11/E114IZYU.jpg?w=800&cf_fit=scale-down&q=85&format=auto&s=5d7f7a11fecc5799328e3543f7637bc1bee4bd22e31716709bbaba57f6b192da",
     serviceDesc:
       "Zero trust security from endpoint to cloud, monitored around the clock.",
     serviceDetails: [
@@ -44,13 +40,13 @@ const ServiceData = [
     ],
     serviceUrl: "/service_details",
     serviceButton: "Explore Cyber Defense",
-    serviceBtnIcon: <HiMiniArrowLongRight />,
   },
   {
     id: 3,
-    serviceIcon: serviceIcon3,
     serviceNumber: "03",
     serviceTitle: "Data Management",
+    serviceImage:
+      "https://elements-resized.envatousercontent.com/envato-dam-assets-production/portfolio-manager/66116882-3ec1-4d47-9b83-9c1e242f99a7/7a9d876a-b6ac-4b7b-8fb0-5492eef4082f/DSC07891.jpg?w=800&cf_fit=scale-down&q=85&format=auto&s=58b2ef14ee1a76995cd42270ef2383844d20bd99e14c12188ec48e9c4889c3ae",
     serviceDesc:
       "Resilient storage and compute for AI-ready, always-on workloads.",
     serviceDetails: [
@@ -62,13 +58,13 @@ const ServiceData = [
     ],
     serviceUrl: "/service_details",
     serviceButton: "Explore Data Management",
-    serviceBtnIcon: <HiMiniArrowLongRight />,
   },
   {
     id: 4,
-    serviceIcon: serviceIcon4,
     serviceNumber: "04",
     serviceTitle: "Cloud Solutions",
+    serviceImage:
+      "https://elements-resized.envatousercontent.com/envato-dam-assets-production/bf1c8381-32aa-4189-aaf6-1c4bd8917591/d3284812-d64a-4bdd-a6c8-6bf225da662f.jpg?w=800&cf_fit=scale-down&q=85&format=auto&s=e134857a1554d8a1db975d7d19cbc86c1eaa13a635c6e72e9ac402cc770ea5f6",
     serviceDesc:
       "Public, private, hybrid and multi-cloud: adopted, migrated and optimised.",
     serviceDetails: [
@@ -80,13 +76,13 @@ const ServiceData = [
     ],
     serviceUrl: "/service_details",
     serviceButton: "Explore Cloud Solutions",
-    serviceBtnIcon: <HiMiniArrowLongRight />,
   },
   {
     id: 5,
-    serviceIcon: serviceIcon5,
     serviceNumber: "05",
     serviceTitle: "Managed IT Services",
+    serviceImage:
+      "https://elements-resized.envatousercontent.com/envato-dam-assets-production/EVA/TRX/45/4b/02/7a/75/v1_E10/E107XT6K.JPG?w=800&cf_fit=scale-down&q=85&format=auto&s=a571846b9b3a7764042d2de468fee5b228b3147544162dfe28cc2fc78333eec1",
     serviceDesc:
       "Predictable operations with uptime SLAs, named engineers and monthly reporting.",
     serviceDetails: [
@@ -98,13 +94,13 @@ const ServiceData = [
     ],
     serviceUrl: "/service_details",
     serviceButton: "Explore Managed Services",
-    serviceBtnIcon: <HiMiniArrowLongRight />,
   },
   {
     id: 6,
-    serviceIcon: serviceIcon6,
     serviceNumber: "06",
     serviceTitle: "Application Services",
+    serviceImage:
+      "https://elements-resized.envatousercontent.com/envato-dam-assets-production/d587a170-68d2-421c-8f09-702a4d1c8052/3febe5d3-ca67-4233-a05a-9dc7d15c4cd7.jpg?w=800&cf_fit=scale-down&q=85&format=auto&s=4834ea6aefc3db83a7ca85653eb8d33e0a8354d8892801f02bd815b638c3125d",
     serviceDesc:
       "Data, AI and automation that turn infrastructure into business outcomes.",
     serviceDetails: [
@@ -115,177 +111,135 @@ const ServiceData = [
     ],
     serviceUrl: "/service_details",
     serviceButton: "Explore Application Services",
-    serviceBtnIcon: <HiMiniArrowLongRight />,
   },
 ];
 
-/* 3D Interactive Tilt & Specular Glare Wrapper */
-const Card3DWrapper = ({ children }) => {
-  const [transformStyle, setTransformStyle] = useState(
-    "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
-  );
-  const [glarePosition, setGlarePosition] = useState({ x: 50, y: 50, opacity: 0 });
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotateX = ((y - centerY) / centerY) * -8; // Max 8deg tilt
-    const rotateY = ((x - centerX) / centerX) * 8;
-
-    setTransformStyle(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
-        2
-      )}deg) scale3d(1.03, 1.03, 1.03)`
-    );
-    setGlarePosition({
-      x: (x / rect.width) * 100,
-      y: (y / rect.height) * 100,
-      opacity: 1,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setTransformStyle(
-      "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
-    );
-    setGlarePosition((prev) => ({ ...prev, opacity: 0 }));
-  };
-
-  return (
-    <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: transformStyle,
-        transformStyle: "preserve-3d",
-      }}
-      className="relative h-full rounded-2xl transition-transform duration-200 ease-out will-change-transform group"
-    >
-      {/* 3D Outer Neon Rim Glow */}
-      <div
-        className="pointer-events-none absolute -inset-[1px] rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(53,101,173,0.8), rgba(56,189,248,0.4), rgba(53,101,173,0.1))",
-          filter: "blur(6px)",
-        }}
-      />
-
-      {/* Dynamic Mouse-Following Specular Highlight */}
-      <div
-        className="pointer-events-none absolute inset-0 rounded-2xl z-30 transition-opacity duration-300"
-        style={{
-          opacity: glarePosition.opacity,
-          background: `radial-gradient(circle at ${glarePosition.x}% ${glarePosition.y}%, rgba(255, 255, 255, 0.16), transparent 60%)`,
-        }}
-      />
-
-      {/* Elevated 3D Card Content */}
-      <div
-        style={{ transform: "translateZ(20px)" }}
-        className="relative z-10 h-full rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.65)] backdrop-blur-md"
-      >
-        {children}
-      </div>
-    </div>
-  );
-};
-
 const Service = () => {
   return (
-    <section
-      className="relative isolate overflow-hidden bg-[#061426] pt-[20px] pb-[10px]"
-      style={{
-        perspective: "1400px",
-        backgroundImage:
-          "url('https://img.magnific.com/free-photo/tech-support-oversees-ai-neural-network_482257-75857.jpg?semt=ais_hybrid&w=740&q=80')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        backgroundAttachment: "fixed",
-      }}
-    >
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(circle at 82% 12%, rgba(64,177,255,0.10), transparent 28%), radial-gradient(circle at 12% 78%, rgba(18,89,183,0.12), transparent 32%), linear-gradient(135deg, rgba(6, 20, 38, 0.47) 0%, rgba(10, 30, 56, 0.53) 58%, rgba(7, 20, 38, 0.53) 100%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.12]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(138,203,255,0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(138,203,255,0.28) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 25%, black 82%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 25%, black 82%, transparent 100%)",
-        }}
-      />
-      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full border border-sky-300/10 z-[1]" />
-      <div className="pointer-events-none absolute -left-16 top-36 h-48 w-48 rounded-full border border-sky-300/10 z-[1]" />
-      <div className="pointer-events-none absolute right-[-140px] bottom-[-180px] h-[420px] w-[420px] rounded-full border border-sky-300/10 z-[1]" />
+    <section className="relative isolate overflow-hidden bg-[#F4F7FB] py-[20px]">
 
-      <div className="Container relative z-20">
-        <div className="border-b border-white/10 pb-5">
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-5 flex items-center justify-center gap-3">
-              <span className="h-px w-10 bg-[#f3f2fc]" />
-              <h3 className="font-Rajdhani text-sm font-bold uppercase tracking-[0.32em] text-[#f3f2fc]">
-                Our solutions
-              </h3>
+      {/* Background Glow */}
+      <div className="pointer-events-none absolute -right-40 top-0 h-[500px] w-[500px] rounded-full bg-[#5A90C9]/10 blur-[150px]" />
+
+      <div className="Container relative z-10">
+
+        <div className="grid grid-cols-1 gap-[10px] sm:grid-cols-2 xl:grid-cols-4">
+
+          {/* Main Heading */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="flex flex-col justify-center py-8 sm:col-span-2 xl:col-span-3 xl:px-8"
+          >
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-[2px] w-10 bg-[#5A90C9]" />
+
+              <span className="font-Rajdhani text-sm font-bold uppercase tracking-[0.3em] text-[#0C59DB]">
+                Our Solutions
+              </span>
             </div>
-          <h1
-            className="mt-[5px] mb-[2px] text-center font-Rajdhani text-[38px] font-bold leading-[1.02] tracking-[-0.02em] text-white sm:text-[52px] lg:text-[64px]"
+
+            <h2 className="font-Rajdhani text-[42px] font-bold leading-[0.98] tracking-tight text-[#201D58] sm:text-[54px] xl:text-[64px]">
+              Six practices.
+              <span className="block xl:whitespace-nowrap">
+                One converged <span className="text-[#5A90C9]">secure stack.</span>
+              </span>
+            </h2>
+          </motion.div>
+
+          {/* Blue Introduction Block */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="relative flex min-h-[300px] flex-col justify-between overflow-hidden p-7"
             style={{
-              textShadow: "0 12px 35px rgba(0, 0, 0, 0.35)",
+              background:
+                "linear-gradient(135deg, #355F91, #5A90C9)",
             }}
           >
-            Six practices. One
-            <span className="block text-[#f3f2fc]">converged secure stack.</span>
-          </h1>
-          </div>
-        </div>
+            {/* Decorative Circles */}
+            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/20" />
+            <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full border border-white/20" />
 
-        {/* 3D Grid */}
-        <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px] mt-[30px]"
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          {ServiceData.map(
-            ({
-              id,
-              serviceIcon,
-              serviceNumber,
-              serviceTitle,
-              serviceDesc,
-              serviceDetails,
-              serviceUrl,
-              serviceButton,
-              serviceBtnIcon,
-            }) => {
-              return (
-                <Card3DWrapper key={id}>
-                  <ServiceCard
-                    serviceIcon={serviceIcon}
-                    serviceNumber={serviceNumber}
-                    serviceTitle={serviceTitle}
-                    serviceDesc={serviceDesc}
-                    serviceDetails={serviceDetails}
-                    serviceUrl={serviceUrl}
-                    serviceButton={serviceButton}
-                    serviceBtnIcon={serviceBtnIcon}
-                  />
-                </Card3DWrapper>
-              );
-            }
-          )}
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{
+                duration: 18,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              aria-hidden="true"
+              className="relative flex h-16 w-16 items-center justify-center rounded-full border border-white/40"
+            >
+              <div className="h-9 w-9 rounded-full border-2 border-dashed border-white" />
+            </motion.div>
+
+            <div className="relative z-10 mt-8">
+              <h3 className="mb-3 font-Rajdhani text-[28px] font-bold leading-tight text-white">
+                Connected by technology.
+              </h3>
+
+              <p className="text-[15px] leading-relaxed text-white/90">
+                Integrated solutions designed to secure,
+                simplify and transform your enterprise.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* All Six Service Cards */}
+          {ServiceData.map((service, index) => (
+            <ServiceCard
+              key={service.id}
+              {...service}
+              index={index}
+            />
+          ))}
+
+          {/* Bottom Blue Content Block */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="relative flex min-h-[300px] flex-col justify-center overflow-hidden p-8 sm:col-span-2 lg:p-12"
+            style={{
+              background:
+                "linear-gradient(135deg, #355F91 0%, #5A90C9 100%)",
+            }}
+          >
+            <div className="pointer-events-none absolute -bottom-40 -right-20 h-96 w-96 rounded-full border border-white/20" />
+
+            <span className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-white/80">
+              Built for your business
+            </span>
+
+            <h3 className="relative font-Rajdhani text-[34px] font-bold leading-tight text-white lg:text-[44px]">
+              Technology that
+              <br />
+              works together.
+            </h3>
+
+            <p className="relative mt-4 max-w-lg text-[16px] leading-relaxed text-white/90">
+              From smart infrastructure and cyber defense
+              to cloud, data and AI, we bring technology
+              together to deliver meaningful business
+              outcomes.
+            </p>
+
+            <Link
+              to="/service_details"
+              className="group relative mt-7 flex w-fit items-center gap-4 border-b border-white/50 pb-2 font-Rajdhani text-lg font-bold text-white"
+            >
+              Explore our solutions
+
+              <HiMiniArrowLongRight className="text-2xl transition-transform duration-300 group-hover:translate-x-2" />
+            </Link>
+          </motion.div>
+
         </div>
       </div>
     </section>

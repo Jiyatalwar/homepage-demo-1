@@ -1,6 +1,7 @@
 import About from "../../Component1/About/About";
 import Banner from "../../Component1/Banner/Banner";
 import Blog from "../../Component1/Blog/Blog";
+import CSR from "../../Component1/CSR/CSR";
 // import Brand from "../../Component1/Brand/Brand";
 // import Contact from "../../Component1/Contact/Contact";
 // import Counter from "../../Component1/Counter/Counter";
@@ -30,7 +31,7 @@ const Home1 = () => {
       {/* <Counter /> */}
       {/* <Portfolio /> */}
       {/* <Testimonial /> */}
-     
+      <CSR />
       <Video />
       {/* <Contact /> */}
       {/* <Pricing /> */}
