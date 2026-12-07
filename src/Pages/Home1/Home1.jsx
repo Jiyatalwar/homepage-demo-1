@@ -22,8 +22,8 @@ const Home1 = () => {
       {/* <Feature /> */}
        <Service />
        <Solution />
-       <Blog />
        <Process />
+       <Blog />
       {/* <About /> */}
      
     
@@ -32,7 +32,7 @@ const Home1 = () => {
       {/* <Portfolio /> */}
       {/* <Testimonial /> */}
       <CSR />
-      <Video />
+      {/* <Video /> */}
       {/* <Contact /> */}
       {/* <Pricing /> */}
      

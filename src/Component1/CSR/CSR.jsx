@@ -41,7 +41,7 @@ const CSR = () => {
   });
 
   return (
-    <section className="relative isolate mt-[20px] mb-0 overflow-hidden bg-[#F1F6F9]">
+    <section className="relative isolate mt-0 mb-0 overflow-hidden bg-[#F1F6F9]">
 
       {/* Diagonal Light Purple Background */}
       <motion.div

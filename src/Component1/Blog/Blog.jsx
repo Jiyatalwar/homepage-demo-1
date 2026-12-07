@@ -1,11 +1,12 @@
 /* eslint-disable no-unused-vars */
 import { FaRegCalendarCheck } from "react-icons/fa6";
-import blogThumb from "/images/blog1.png";
-import blogThumb2 from "/images/blog2.png";
-import blogThumb3 from "/images/blog3.png";
 import BlogCard from "./BlogCard";
 import { GoArrowRight } from "react-icons/go";
 import { PiUserCircleFill } from "react-icons/pi";
+
+const blogThumb = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhH6vrRfFLqYyJV_YkXRdDLUKGl4toQvFcrVhQJGsafw&s";
+const blogThumb2 = "https://binaryglobal.com/_next/image?url=https%3A%2F%2Fbinary-s3-bucket.s3.ap-south-1.amazonaws.com%2FbinaryUploads%2F1741848685182-picture-of-hard-drives-in-dark-room-with-blue-neon-2025-03-09-20-07-33-utc%2520Small.jpeg&w=2048&q=75";
+const blogThumb3 = "https://binaryglobal.com/_next/image?url=https%3A%2F%2Fbinary-s3-bucket.s3.ap-south-1.amazonaws.com%2FbinaryUploads%2F1741848813488-scrabble-letters-with-text-data-protection-over-ye-2025-03-10-12-03-23-utc%2520Large.jpeg&w=2048&q=75";
 
 const blogData = [
   {
@@ -16,7 +17,7 @@ const blogData = [
     blogTagIcon: <PiUserCircleFill />,
     blogTag: "Admin",
     blogUrl: "/blog_details",
-    blogTitle: "Most Popular Chrome Extensionfor Business Promot",
+    blogTitle: "Strengthening Endpoint Security for a Small Finance Bank using Sophos Endpoint Security",
     blogBtn: "Read More",
     blogBtnIcon: <GoArrowRight />,
   },
@@ -28,7 +29,7 @@ const blogData = [
     blogTagIcon: <PiUserCircleFill />,
     blogTag: "Admin",
     blogUrl: "/blog_details",
-    blogTitle: "How to Secure your facebook Business Account",
+    blogTitle: "Effective Data Management for a Telecom CDN Network Using NetApp Storage Solution",
     blogBtn: "Read More",
     blogBtnIcon: <GoArrowRight />,
   },
@@ -40,7 +41,7 @@ const blogData = [
     blogTagIcon: <PiUserCircleFill />,
     blogTag: "Admin",
     blogUrl: "/blog_details",
-    blogTitle: "Better Context Menus With Safe Triangles",
+    blogTitle: "Strengthening Endpoint Security for a Small Finance Bank using Sophos Endpoint Security",
     blogBtn: "Read More",
     blogBtnIcon: <GoArrowRight />,
   },
